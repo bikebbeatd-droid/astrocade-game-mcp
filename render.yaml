@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: astrocade-game-mcp
+    runtime: node
+    plan: free
+    buildCommand: npm install && npx playwright install --with-deps chromium
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: MCP_API_KEY
+        generateValue: true
